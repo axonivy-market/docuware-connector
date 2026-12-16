@@ -216,8 +216,8 @@ nachgeschlagen. Die Suche erfolgt rekursiv.
 
 ### `grantType`
 
-Dies ist der Grant-Typ für Ihre Konfiguration. Mögliche Werte sind „ `“,
-„password“`, „ `“, „trusted“` und „ `“ dwtoken`.
+Dies ist der Grant-Typ für Ihre Konfiguration. Mögliche Werte sind „
+`“, „password“`, „ `“, „trusted“` und „ `“ dwtoken`.
 
 #### `Passwort`
 
