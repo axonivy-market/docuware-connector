@@ -21,7 +21,6 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.axonivy.connector.docuware.connector.DocuWareService;
 
-import ch.ivyteam.ivy.bpm.error.BpmError;
 import ch.ivyteam.ivy.bpm.error.BpmPublicErrorBuilder;
 import ch.ivyteam.ivy.environment.Ivy;
 import ch.ivyteam.ivy.rest.client.oauth2.OAuth2Error;

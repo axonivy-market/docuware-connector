@@ -23,6 +23,7 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import com.axonivy.connector.docuware.connector.auth.DocuWareAuthFeature;
 
@@ -180,9 +181,9 @@ public class DocuWareServiceMock {
 			return Response.status(401).build();
 		} else {
 			String path = "xml/document.xml";
-			if (StringUtils.equals(storeDialogId, "" + Constants.EXPECTED_DOCUMENT_ID_FOR_STORE_DIALOG)) {
+			if (Strings.CS.equals(storeDialogId, "" + Constants.EXPECTED_DOCUMENT_ID_FOR_STORE_DIALOG)) {
 				path = "xml/documentStoreDialogId.xml";
-			} else if (StringUtils.equals(storeDialogId, "" + Constants.EXPECTED_DOCUMENT_ID_FOR_STORE_DIALOG_2)) {
+			} else if (Strings.CS.equals(storeDialogId, "" + Constants.EXPECTED_DOCUMENT_ID_FOR_STORE_DIALOG_2)) {
 				path = "xml/documentStoreDialogId2.xml";
 			}
 			return Response.ok(load(path)).type(MediaType.APPLICATION_XML).build();

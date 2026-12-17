@@ -3,6 +3,7 @@ package com.axonivy.connector.docuware.connector.auth;
 import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import com.axonivy.connector.docuware.connector.enums.DocuWareVariable;
 import com.axonivy.connector.docuware.connector.enums.GrantType;
@@ -138,6 +139,6 @@ public class GlobalVarConfiguration extends Configuration {
 	 */
 	@Override
 	public boolean isValidConfigId() {
-		return StringUtils.equals(getConfigId(getConfigKey()), getConfigId());
+		return Strings.CS.equals(getConfigId(getConfigKey()), getConfigId());
 	}
 }

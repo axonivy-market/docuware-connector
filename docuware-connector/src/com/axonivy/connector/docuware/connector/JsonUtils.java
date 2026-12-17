@@ -1,37 +1,29 @@
 package com.axonivy.connector.docuware.connector;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.MapperFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 public final class JsonUtils {
-	private static volatile ObjectMapper objectMapper;
+	private static final ObjectMapper MAPPER = JsonMapper.builder()
+			.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+			.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS)
+			.disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY)
+			.disable(DateTimeFeature.READ_DATE_TIMESTAMPS_AS_NANOSECONDS)
+			.enable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS, DateTimeFeature.WRITE_DURATIONS_AS_TIMESTAMPS)
+			.changeDefaultPropertyInclusion(_ ->
+					JsonInclude.Value.construct(JsonInclude.Include.NON_NULL, JsonInclude.Include.NON_NULL))
+			.build();
 
 	private JsonUtils() {
 	}
 
-	/**
-	 * Get an object mapper to convert JSON parts.
-	 * 
-	 * @return
-	 */
 	public static ObjectMapper getObjectMapper() {
-		if (objectMapper == null) {
-			synchronized (JsonUtils.class) {
-				if (objectMapper == null) {
-					objectMapper = JsonMapper.builder().addModule(new JavaTimeModule())
-							.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-							.configure(DeserializationFeature.READ_DATE_TIMESTAMPS_AS_NANOSECONDS, false)
-							.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
-							.defaultPropertyInclusion(JsonInclude.Value.construct(JsonInclude.Include.NON_NULL,
-									JsonInclude.Include.NON_NULL))
-							.build();
-				}
-			}
-		}
-		return objectMapper;
+		return MAPPER;
 	}
 }

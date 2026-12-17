@@ -2,8 +2,6 @@ package com.axonivy.connector.docuware.connector;
 
 import java.util.List;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-
 /**
  * Service class for Annotation/Stamp operator
  */
@@ -18,23 +16,22 @@ public class DocuWareAnnotationService {
 		return INSTANCE;
 	}
 
-	public String stampRequestBody(String stampId, List<String> stampValues) throws JsonProcessingException {
-		return stampRequestBody(stampId, stampValues, (String) null);
+	public String stampRequestBody(String stampId, List<String> stampValues) {
+		return stampRequestBody(stampId, stampValues, null);
 	}
 
-	public String stampRequestBody(String stampId, List<String> stampValues, String stampPassword)
-	        throws JsonProcessingException {
+	public String stampRequestBody(String stampId, List<String> stampValues, String stampPassword) {
 		return stampRequestBody(stampId, stampValues, stampPassword, DEFAULT_PAGE_NUMBER, DEFAULT_SECTION_NUMBER,
 		        DEFAULT_LAYER);
 	}
 
 	public String stampRequestBody(String stampId, List<String> stampValues, int pageNumber, int sectionNumber,
-	        int layer) throws JsonProcessingException {
+	        int layer) {
 		return stampRequestBody(stampId, stampValues, null, pageNumber, sectionNumber, layer);
 	}
 
 	public String stampRequestBody(String stampId, List<String> stampValues, String stampPassword, int pageNumber,
-	        int sectionNumber, int layer) throws JsonProcessingException {
+	        int sectionNumber, int layer) {
 		String [] fieldValues = stampValues.toArray(new String[0]);
 		DocuWareAnnotationUpdate request = DocuWareAnnotationUpdate.ofStamp(
 		        pageNumber,    // PageNumber

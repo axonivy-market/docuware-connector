@@ -41,8 +41,6 @@ import com.axonivy.connector.docuware.connector.auth.GlobalVarConfiguration;
 import com.axonivy.connector.docuware.connector.auth.Token;
 import com.docuware.dev.schema._public.services.platform.CheckInReturnDocument;
 import com.docuware.dev.schema._public.services.platform.Document;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ch.ivyteam.ivy.application.app.Application;
 import ch.ivyteam.ivy.bpm.error.BpmError;
@@ -50,6 +48,7 @@ import ch.ivyteam.ivy.data.cache.IDataCache;
 import ch.ivyteam.ivy.data.cache.IDataCacheEntry;
 import ch.ivyteam.ivy.environment.Ivy;
 import ch.ivyteam.ivy.security.exec.Sudo;
+import tools.jackson.core.JacksonException;
 
 public class DocuWareService {
 	public static final String CLIENT_NAME = "DocuWare";
@@ -68,7 +67,6 @@ public class DocuWareService {
 	protected static final String RESPONSE_XML_MESSAGE_NODE = "Message";
 	protected static final String STORE_DIALOG_ID = "storeDialogId";
 	protected static final DocuWareService INSTANCE = new DocuWareService();
-	protected static ObjectMapper objectMapper;
 	public static final String DOCUWARE_ERROR = "docuware:connector:";
 
 	public static final String ACCESS_TOKEN_REQUEST_GRANT_TYPE = "grant_type";
@@ -670,9 +668,8 @@ public class DocuWareService {
 	 *
 	 * @param properties
 	 * @return
-	 * @throws JsonProcessingException
 	 */
-	public String serializeProperties(DocuWareProperties properties) throws JsonProcessingException {
+	public String serializeProperties(DocuWareProperties properties) {
 		return JsonUtils.getObjectMapper().writeValueAsString(properties);
 	}
 
@@ -681,9 +678,8 @@ public class DocuWareService {
 	 *
 	 * @param properties
 	 * @return
-	 * @throws JsonProcessingException
 	 */
-	public String serializeProperties(DocuWarePropertiesUpdate properties) throws JsonProcessingException {
+	public String serializeProperties(DocuWarePropertiesUpdate properties) {
 		return JsonUtils.getObjectMapper().writeValueAsString(properties);
 	}
 
@@ -695,7 +691,7 @@ public class DocuWareService {
 	public byte[] writeObjectAsJsonBytes(Object entity) {
 		try {
 			return JsonUtils.getObjectMapper().writeValueAsBytes(entity);
-		} catch (JsonProcessingException e) {
+		} catch (JacksonException e) {
 			Ivy.log().warn(e.getMessage());
 		}
 		return null;

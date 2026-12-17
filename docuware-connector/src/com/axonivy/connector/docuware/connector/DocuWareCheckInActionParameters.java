@@ -1,17 +1,15 @@
 package com.axonivy.connector.docuware.connector;
-import java.io.IOException;
 
 import com.docuware.dev.schema._public.services.platform.CheckInReturnDocument;
 import com.docuware.dev.schema._public.services.platform.DocumentActionParameters;
-import com.docuware.dev.schema._public.services.platform.DocumentVersion;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({"DocumentVersion", "CheckInReturnDocument"})
@@ -30,7 +28,7 @@ public class DocuWareCheckInActionParameters extends DocumentActionParameters {
 	 * 
 	 * @return
 	 *     possible object is
-	 *     {@link DocumentVersion }
+	 *     {@link DocuWareDocumentVersion}
 	 *     
 	 */
 	public DocuWareDocumentVersion getDocumentVersion() {
@@ -42,7 +40,7 @@ public class DocuWareCheckInActionParameters extends DocumentActionParameters {
 	 * 
 	 * @param value
 	 *     allowed object is
-	 *     {@link DocumentVersion }
+	 *     {@link DocuWareDocumentVersion}
 	 *     
 	 */
 	public void setDocumentVersion(DocuWareDocumentVersion value) {
@@ -97,15 +95,10 @@ public class DocuWareCheckInActionParameters extends DocumentActionParameters {
 		this.comments = value;
 	}
 
-	public static class CheckInReturnDocumentSerializer extends JsonSerializer<CheckInReturnDocument> {
+	public static class CheckInReturnDocumentSerializer extends ValueSerializer<CheckInReturnDocument> {
 		@Override
-		public void serialize(CheckInReturnDocument value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
-			if(value != null) {
-				gen.writeString(value.value());
-			}
-			else {
-				gen.writeNull();
-			}
+		public void serialize(CheckInReturnDocument value, JsonGenerator gen, SerializationContext context) {
+			gen.writeString(value.value());
 		}
 	}
 }
