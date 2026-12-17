@@ -11,7 +11,6 @@
       <directory>.</directory>
       <includes>
         <include>product.json</include>
-        <include>openapi.*</include>
         <include>**/*.png</include>
       </includes>
     </fileSet>
@@ -23,4 +22,10 @@
       </includes>
     </fileSet>
   </fileSets>
+  <files>
+    <file>
+      <source>../docuware-connector/src/main/resources/openapi.yaml</source>
+      <outputDirectory>/</outputDirectory>
+    </file>
+  </files>
 </assembly>

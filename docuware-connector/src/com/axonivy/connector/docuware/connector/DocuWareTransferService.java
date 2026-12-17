@@ -1,7 +1,6 @@
 package com.axonivy.connector.docuware.connector;
 
 import com.docuware.dev.schema._public.services.platform.FileCabinetTransferInfo;
-import com.fasterxml.jackson.core.JsonProcessingException;
 
 import ch.ivyteam.ivy.bpm.error.BpmError;
 
@@ -20,9 +19,8 @@ public class DocuWareTransferService {
 	 * @param sourceFileCabinetId
 	 * @param sourceDocumentId
 	 * @return
-	 * @throws JsonProcessingException
 	 */
-	public String moveDocumentRequestBody(String sourceFileCabinetId, String sourceDocumentId) throws JsonProcessingException {
+	public String moveDocumentRequestBody(String sourceFileCabinetId, String sourceDocumentId) {
 		int sourceDocId = 0;
 		try {
 			sourceDocId = Integer.parseInt(sourceDocumentId);

@@ -339,20 +339,18 @@ public class DocuWareDemoCtrl {
 		return props;
 	}
 
-	public String buildViewerUrl() {
+	public void buildViewerUrl() {
 		var dwService = DocuWareService.get();
 		var loginToken = dwService.getLoginTokenString(configKey);
 		viewerUrl = dwService.getViewerUrl(configKey, null, loginToken, fileCabinetId, documentId);
 		Ivy.log().info("Created viewer URL: {0}", viewerUrl);
-		return viewerUrl;
 	}
 
-	public String buildCabinetResultListAndViewerUrl() {
+	public void buildCabinetResultListAndViewerUrl() {
 		var dwService = DocuWareService.get();
 		var loginToken = dwService.getLoginTokenString(configKey);
 		resultListUrl = dwService.getCabinetResultListAndViewerUrl(configKey, null, loginToken, fileCabinetId);
 		Ivy.log().info("Created result list URL: {0}", resultListUrl);
-		return resultListUrl;
 	}
 
 	public void log(String format, Object...params) {

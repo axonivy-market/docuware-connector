@@ -54,26 +54,6 @@
               <goal>run</goal>
             </goals>
           </execution>
-          <execution>
-            <id>include.openapi</id>
-            <phase>prepare-package</phase>
-            <goals>
-              <goal>run</goal>
-            </goals>
-            <configuration>
-              <target>
-                <unzip dest="${basedir}">
-                  <fileset dir="${basedir}/..">
-                    <include name="**/lib/generated/rest/jaxRsClient_*.jar" />
-                  </fileset>
-                  <patternset>
-                    <include name="**/openapi.*" />
-                  </patternset>
-                  <mapper type="flatten" />
-                </unzip>
-              </target>
-            </configuration>
-          </execution>
         </executions>
       </plugin>
     </plugins>

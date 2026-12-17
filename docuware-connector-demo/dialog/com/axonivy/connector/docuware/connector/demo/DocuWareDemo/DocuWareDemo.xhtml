@@ -86,7 +86,7 @@
 								</div>
 								<div class="dw-action dw-push-end">
 									<p:commandButton id="clearCaches" actionListener="#{logic.clearCaches}" value="Clear all caches" update=":form:mainPage" styleClass="ui-button-outlined" />
-									<p:tooltip for="@previous" escape="false"
+									<p:tooltip for="@previous"
 										value="Clear all configurations and tokens. This is useful for testing the authorization workflow." my="left" at="left top" />
 								</div>
 							</div>
@@ -117,16 +117,16 @@
 									<p:outputPanel rendered="#{not empty data.ctrl.configuration.integrationPassphrase}">
 										<div class="dw-actions">
 											<div class="dw-action">
-												<p:commandButton icon="pi pi-eye" value="Embedded Viewer" actionListener="#{data.ctrl.buildViewerUrl()}"
+												<p:commandButton icon="pi pi-eye" value="Embedded Viewer" actionListener="#{data.ctrl.buildViewerUrl}"
 													oncomplete="PF('viewDocumentDialog').show()" update=":form:viewDocumentDialog" />
 											</div>
 											<div class="dw-action">
 												<p:commandButton icon="pi pi-eye" value="Embedded Cabinet List And Viewer"
-													actionListener="#{data.ctrl.buildCabinetResultListAndViewerUrl()}" oncomplete="PF('viewResultListDialog').show()" update=":form:viewResultListDialog" />
+													actionListener="#{data.ctrl.buildCabinetResultListAndViewerUrl}" oncomplete="PF('viewResultListDialog').show()" update=":form:viewResultListDialog" />
 											</div>
 											<div class="dw-action">
 												<p:commandButton icon="pi pi-link" value="Create Link"
-													actionListener="#{data.ctrl.buildViewerUrl()}" update=":form:mainPage" rendered="#{empty data.ctrl.viewerUrl}"/>
+													actionListener="#{data.ctrl.buildViewerUrl}" update=":form:mainPage" rendered="#{empty data.ctrl.viewerUrl}"/>
 												<p:outputPanel rendered="#{not empty data.ctrl.viewerUrl}">
 													<a href="#{data.ctrl.viewerUrl}" target="_blank">Open document #{data.ctrl.documentId} in new tab</a>
 												</p:outputPanel>
@@ -184,10 +184,10 @@
 								<div class="dw-actions">
 									<div class="dw-action">
 										<p:commandButton id="createLoginToken" actionListener="#{logic.loginToken}" value="Create login token" update=":form:mainPage" rendered="#{data.ctrl.hasAccessToken()}"/>
-										<p:tooltip for="@previous" escape="false"
-											value="Create a login token, which can be used in certain URLs (this is not the normal access token used for API calls).
-								&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; this token can only be created when an access token is available (i.e. after at least one API call)!&lt;/p&gt;"
-											my="left" at="left top" />
+										<p:tooltip for="@previous" my="left" at="left top">
+											Create a login token, which can be used in certain URLs (this is not the normal access token used for API calls).
+											<p><b>Note:</b> this token can only be created when an access token is available (i.e. after at least one API call)!</p>
+										</p:tooltip>
 									</div>
 								</div>
 							</div>
@@ -201,7 +201,7 @@
 									</div>
 									<div class="dw-action">
 										<p:commandButton id="setLoginToken" actionListener="#{logic.setLoginToken}" value="Set login token for..." update=":form:mainPage" />
-										<p:tooltip for="@previous" escape="false"
+										<p:tooltip for="@previous"
 											value="Set the login token to the selected configuration with grantType dwtoken"
 											my="left" at="left top" />
 									</div>
