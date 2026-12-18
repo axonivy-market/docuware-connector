@@ -27,6 +27,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status.Family;
 import jakarta.ws.rs.core.UriBuilder;
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 
@@ -576,16 +577,20 @@ public class DocuWareService {
 
 			try {
 				var inputStream = new ByteArrayInputStream(errXml.getBytes(StandardCharsets.UTF_8));
-				var db = DocumentBuilderFactory.newInstance().newDocumentBuilder();
-				var doc = db.parse(inputStream);
+				var factory = DocumentBuilderFactory.newInstance();
+				factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+				factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+				factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+				var doc = factory.newDocumentBuilder().parse(inputStream);
 				var element = doc.getDocumentElement();
 				if (element != null && element.getNodeName() != null && element.getNodeName().contains(RESPONSE_XML_ERROR_NODE)) {
 					var children = element.getChildNodes();
 					for (var n = 0; n < children.getLength(); n++) {
 						var node = children.item(n);
 						if (node.getNodeName() != null && node.getNodeName().contains(RESPONSE_XML_MESSAGE_NODE)) {
-							if (node.getChildNodes() != null) {
-								error.withMessage(node.getFirstChild().getNodeValue());
+							var message = node.getTextContent();
+							if (StringUtils.isNotBlank(message)) {
+								error.withMessage(message);
 								break;
 							}
 						}
